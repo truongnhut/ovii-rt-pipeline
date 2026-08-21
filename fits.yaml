@@ -1,0 +1,63 @@
+# Stage 04 — linmix scaling-relation manifest.
+#
+# One block per fit. Stage 04 reads `cache/sample/TNG50_OVII_sample.h5`,
+# pulls (x_col, y_col [, xsig_col, ysig_col]), optionally log10-transforms
+# them, applies a halo mask, then runs `linmix.LinMix(...).run_mcmc(...)`.
+# Result is saved to `cache/fits/<output_name>.h5` with the full
+# (alpha, beta, sigsqr) chains plus mean/median/std summaries.
+#
+# Per-block keys:
+#   x_col, y_col           : datasets in the sample HDF5 (1-D, length N_halo)
+#   xsig_col, ysig_col     : optional; if absent zeros are passed to linmix
+#   log                    : "x", "y", "xy", or null (default "xy")
+#   K                      : linmix mixture components (default 2)
+#   miniter, maxiter       : MCMC controls (defaults 5000 / 20000)
+#   mask                   : optional list of halo selection clauses
+#                            (each "<col><op><value>"), AND-combined
+#   description            : free text, copied to the output as an attr
+#   output_name            : "<name>.h5" written under cache/fits/
+#
+# Adding a new relation = one yaml block; no code edit.
+
+defaults:
+  K: 2
+  miniter: 5000
+  maxiter: 20000
+  log: xy
+
+fits:
+
+  # --- Mass scaling relations (F03) -----------------------------------
+  - output_name: lx_inner_intrinsic_vs_mstel
+    description: Intrinsic inner Lx vs stellar mass
+    x_col: Mstel_2Re
+    y_col: Lx_Inner_NoScatter
+
+  - output_name: lx_inner_intrinsic_vs_m200
+    description: Intrinsic inner Lx vs M200
+    x_col: M200
+    y_col: Lx_Inner_NoScatter
+
+  - output_name: lx_outer_intrinsic_vs_m200
+    description: Intrinsic outer Lx vs M200
+    x_col: M200
+    y_col: Lx_Outer_NoScatter
+
+  - output_name: lx_inner_scattered_vs_mstel_clean
+    description: Scattered inner Lx vs stellar mass (clean sample)
+    x_col: Mstel_2Re
+    y_col: Lx_Inner_Scatter
+    mask:
+      # Sat/Core ratio < 0.15 keeps the satellite-clean sample
+      # used by Figure_Scattered_Relation / Figure_Mass_Scaling_Relations.
+      - "Lx_Sat/Lx_Core<0.15"
+
+  - output_name: mo7_r200_vs_mstel
+    description: 3-D OVII mass within R200 vs stellar mass (F11)
+    x_col: Mstel_2Re
+    y_col: MO7_R200
+
+  - output_name: mo7_outer_vs_m200
+    description: Outer-shell OVII mass (R500-R200) vs M200
+    x_col: M200
+    y_col: MO7_R500_R200

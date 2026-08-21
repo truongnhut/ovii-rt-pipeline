@@ -1,0 +1,10 @@
+# Claude Code working files
+CLAUDE.md
+.claude
+
+# Runtime outputs (all stages + figures write under cache/)
+cache/
+
+# Python
+__pycache__/
+*.pyc

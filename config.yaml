@@ -1,0 +1,47 @@
+# Pipeline configuration. Override paths here when running off-Vera.
+
+simulation:
+  name: TNG50-1
+  snapshot: 99               # z = 0
+  hubble_h: 0.6774
+  num_chunks: 680            # snap_099.<i>.hdf5 chunks
+  base_path: /virgotng/universe/IllustrisTNG/TNG50-1/output
+
+ovii_rt:
+  base_path: /virgotng/universe/IllustrisTNG/TNG50-1/postprocessing/OVII_RT
+  cutout_glob: v4_cutout_TNG50-1_99_halo*_size2_b0.0001_O--7-21.6020A
+  novel_glob:  v4novel_cutout_TNG50-1_99_halo*_size2_b0.0001_O--7-21.6020A
+  intrinsic_file: input.hdf5      # photon list before resonant scattering
+  scattered_file: peeling.hdf5_0  # photon list with peeling-applied scattering
+
+cloudy:
+  # CLOUDY photoionization table: OVII ion fractions f(n_H, Z, T) on a
+  # (density, metallicity, temperature) grid. Set to your local copy of
+  # grid_lg_c17.hdf5 (CLOUDY c17.00; collisional + photoionization).
+  table: /path/to/cloudy/grid_lg_c17.hdf5
+  element: Oxygen
+  ion: 6                  # OVII
+
+cache:
+  root: cache             # relative to repo root; or set absolute path
+  cutout_subdir: cutout
+  maps_subdir: maps
+  sample_subdir: sample
+  fits_subdir: fits
+
+map:
+  side_kpc: 500           # 500 x 500 kpc box on plane of sky
+  numcell: 200            # 2-D histogram bins per side
+  axis: x                 # line-of-sight axis (x = paper fiducial)
+
+profile:
+  nbins: 50
+  rmax_kpc: 500           # outer radius for radial profile
+
+apertures:                # used for aperture luminosities + spectra
+  inner_r500_frac: 0.2    # inner aperture: r < 0.2 R500
+  # outer aperture: R500 < r < R200
+
+satellite:
+  half_radius_factor: 5.0 # cells inside 5 x SubhaloHalfmassRad of a non-central
+                          # subhalo are flagged as satellite cells (Sat_Cells = -1)

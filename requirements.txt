@@ -1,0 +1,10 @@
+# Runtime dependencies for the Truong+26 analysis pipeline.
+numpy
+scipy
+h5py
+matplotlib
+astropy
+pyyaml
+mpi4py
+illustris_python  # https://github.com/illustristng/illustris_python
+linmix            # used by stage 04 (scaling-relation fits)
